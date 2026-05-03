@@ -1,0 +1,118 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Tic Tac Toe</title>
+    <link rel="stylesheet" href="tic.css" />
+  </head>
+  <body>
+    <h1>Tic Tac Toe</h1>
+    <div id="status">Player X's turn</div>
+
+    <div id="board">
+      <button class="cell" onclick="cellClicked(0)"></button>
+      <button class="cell" onclick="cellClicked(1)"></button>
+      <button class="cell" onclick="cellClicked(2)"></button>
+      <button class="cell" onclick="cellClicked(3)"></button>
+      <button class="cell" onclick="cellClicked(4)"></button>
+      <button class="cell" onclick="cellClicked(5)"></button>
+      <button class="cell" onclick="cellClicked(6)"></button>
+      <button class="cell" onclick="cellClicked(7)"></button>
+      <button class="cell" onclick="cellClicked(8)"></button>
+    </div>
+
+    <br />
+    <button id="restart" onclick="restartGame()">Restart</button>
+
+    <script>
+      let board = ["", "", "", "", "", "", "", "", ""];
+      let currentPlayer = "X";
+      let gameOver = false;
+
+      let winningWays = [
+        [0, 1, 2],
+        [3, 4, 5],
+        [6, 7, 8],
+        [0, 3, 6],
+        [1, 4, 7],
+        [2, 5, 8],
+        [0, 4, 8],
+        [2, 4, 6],
+      ];
+
+      function cellClicked(index) {
+        if (gameOver) return;
+
+        //if someone has played in one cell
+        if (board[index] !== "") return;
+
+        board[index] = currentPlayer;
+        let cells = document.getElementsByClassName("cell");
+        cells[index].innerHTML = currentPlayer;
+
+        // Check if someone won
+        if (checkWinner()) {
+          document.getElementById("status").innerHTML =
+            "Player " + currentPlayer + " wins!";
+          gameOver = true;
+          return;
+        }
+
+        // Check if it's a draw
+        if (checkDraw()) {
+          document.getElementById("status").innerHTML = "It's a draw!";
+          gameOver = true;
+          return;
+        }
+
+        // Switch player
+        if (currentPlayer === "X") {
+          currentPlayer = "O";
+        } else {
+          currentPlayer = "X";
+        }
+
+        document.getElementById("status").innerHTML =
+          "Player " + currentPlayer + "'s turn";
+      }
+
+      function checkWinner() {
+        for (let i = 0; i < winningWays.length; i++) {
+          let a = winningWays[i][0];
+          let b = winningWays[i][1];
+          let c = winningWays[i][2];
+
+          if (
+            board[a] !== "" &&
+            board[a] === board[b] &&
+            board[b] === board[c]
+          ) {
+            return true;
+          }
+        }
+        return false;
+      }
+
+      function checkDraw() {
+        for (let i = 0; i < board.length; i++) {
+          if (board[i] === "") {
+            return false;
+          }
+        }
+        return true;
+      }
+
+      function restartGame() {
+        board = ["", "", "", "", "", "", "", "", ""];
+        currentPlayer = "X";
+        gameOver = false;
+
+        let cells = document.getElementsByClassName("cell");
+        for (let i = 0; i < cells.length; i++) {
+          cells[i].innerHTML = "";
+        }
+
+        document.getElementById("status").innerHTML = "Player X's turn";
+      }
+    </script>
+  </body>
+</html>

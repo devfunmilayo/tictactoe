@@ -1,0 +1,42 @@
+body {
+  background-color: skyblue;
+  text-align: center;
+  font-family: Arial;
+}
+
+h1 {
+  color: blue;
+}
+
+#status {
+  font-size: 20px;
+  color: brown;
+  margin: 10px;
+}
+
+#board {
+  display: inline-grid;
+  grid-template-columns: repeat(3, 100px);
+  gap: 5px;
+  margin: 20px;
+}
+
+.cell {
+  width: 100px;
+  height: 100px;
+  background-color: #ffffff;
+  border: 3px solid gold;
+  font-size: 48px;
+  color: #1a3c8f;
+  cursor: pointer;
+}
+
+#restart {
+  background-color: gold;
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 10px;
+}
